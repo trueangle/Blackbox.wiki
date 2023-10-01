@@ -8,8 +8,7 @@ A lightweight framework that includes a set of architecture tools and approaches
 
 1. Scalability by breaking an application down into independent components (aka **black-boxes**) with a simple interface that hides implementation details from the outer context. 
 2. High reusability of the code hierarchies: feature modules, navigation flows and views. 
-3. Easy project modularisation. Black boxes can be easily cohered into independent feature modules within a specific domain. This is especially beneficial for a large projects to support parallel development by different teams. 
-4. The black-box modules can be easily integrated into existing projects.
+3. Easy project modularisation. Black boxes can be easily cohered into independent feature modules within a specific domain. The modules can be easily integrated into existing projects.
 5. Fully multiplatform UI and business logic, no platform-specific knowledge is required. Supported targets: Android, iOS, Desktop, Web.
 6. Lifecycle-aware components and navigation state preservation on Android & iOS.
 7. Simple declarative navigation with deep links support, linear and modal navigation with unlimited levels of nesting.

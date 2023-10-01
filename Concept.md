@@ -35,3 +35,4 @@ Each function has its own **Scope**, which is tied to its lifecycle. This scope 
 5. **IO.** Reactive Input/Output used for exchanging events between black-boxes.
 6. **NavigationFlow**: A component used to describe declarative navigation between black boxes.
 7. **Coordinator.** A component that encapsulates navigation logic by taking navigation details out of black-box functions, making them context-independent.
+8. **Feature**

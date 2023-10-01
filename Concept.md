@@ -10,19 +10,17 @@ To maintain reusability the following rule must be followed: the parent black bo
 
 [[https://github.com/trueangle/Blackbox/blob/master/wiki/img/black_box_high_level_tree.png|alt=Blackbox Kotlin multiplatform framework documentation high level tree]]
 
-Any UI element can be represented as a black-box: **views, screens,** or a collection of screens organised into a **navigation flow**. These elements are defined declaratively as @Composable functions with the following interface:
+Any UI element can be represented as a black-box: **views, screens,** or a collection of screens organised into a **navigation flow**. These elements are defined declaratively as [@Composable](https://developer.android.com/jetpack/compose/mental-model) functions with the following interface:
 
 `💡 Blackbox : F(config, dependencies, io) → Composable`
 
 
-Such functions grouped by a specific domain forms a **feature**, which also follows the Blackbox principles. Every feature is a black-box that can be described as the aforementioned @Composable function. But in more complex scenarios, it can be represented as a factory class or a set of factory methods, with the following interface:
-
-`💡 Feature: Factory(config, dependencies, io) → Composable`
+Such functions grouped by a specific domain forms a **feature**, which also follows the Blackbox principles. Every feature is a black-box that can be described by the aforementioned [@Composable](https://developer.android.com/jetpack/compose/mental-model) function. But in more complex scenarios, it can be represented as a factory class or a set of factory methods, producing different @Composables based on the Feature API.
 
 [[https://github.com/trueangle/Blackbox/blob/master/wiki/img/black_box_mid_level_tree.png|alt=Blackbox Kotlin multiplatform framework documentation mid level tree]]
 
 
-Since a black-box is represented as a @Composable function, in addition to visual elements, every function may have Logic and State that are mapped to that elements. 
+Since a black-box is represented by a [@Composable](https://developer.android.com/jetpack/compose/mental-model) function, in addition to visual elements, every function may have Logic and State that are mapped to that elements. 
 
 Each function has its own **Scope**, which is tied to its lifecycle. This scope allows to define the dependency graph required for the function logic to operate. When the black-box is no longer active the Scope gets cleared automatically along with Dependency graph, resulting in proper memory management. 
 

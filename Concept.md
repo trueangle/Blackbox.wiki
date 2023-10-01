@@ -4,7 +4,7 @@ The primary objective of the framework is to ensure scalability of the project, 
 ### Solution
 This is achieved by breaking the application logic up into separate independent parts called **black-boxes**. Each black-box has a simple and strictly defined interface that hides the implementation from external context. Each black-box can be seen as a sub-application that can be used separately from the context of the app.
 
-The hierarchy of black boxes forms a tree-like structure of the entire application, where each black box performs a specific task and influences the application's state at a specific moment in time. 
+The hierarchy of black boxes forms a tree-like structure of the entire application, where each black box performs a specific task influencing the application's state at a specific moment in time.
 
 To maintain reusability the following rule must be followed: the parent black box is aware of the existence of the child black box, whereas child blackboxes know nothing about the parent and the caller context. 
 

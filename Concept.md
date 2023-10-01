@@ -6,29 +6,25 @@ The hierarchy of black boxes forms a tree-like structure of the entire applicati
 
 To maintain reusability the following rule must be followed: the parent black box is aware of the existence of the child black box, whereas child blackboxes know nothing about the parent and the caller context. 
 
-[[https://github.com/truangle/Blackbox/blob/main/wiki/img/black_box_high_level_tree.png|alt=Blackbox framework high level tree]]
+[[https://github.com/trueangle/Blackbox/blob/master/wiki/img/black_box_high_level_tree.png|alt=Blackbox Kotlin multiplatform framework documentation high level tree]]
 
 Any UI element can be represented as a black-box: **views, screens,** or a collection of screens organised into a **navigation flow**. These elements are defined declaratively as @Composable functions with the following interface:
 
-<aside>
-💡 Blackbox : F(config, dependencies, io) → Composable
+`💡 Blackbox : F(config, dependencies, io) → Composable`
 
-</aside>
 
 Such functions grouped by a specific domain forms a **feature**, which also follows the Blackbox principles. Every feature is a black-box that can be described as the aforementioned @Composable function. But in more complex scenarios, it can be represented as a factory class or a set of factory methods, with the following interface:
 
-<aside>
-💡 Feature: Factory(config, dependencies, io) → Composable
+`💡 Feature: Factory(config, dependencies, io) → Composable`
 
-</aside>
+[[https://github.com/trueangle/Blackbox/blob/master/wiki/img/black_box_mid_level_tree.png|alt=Blackbox Kotlin multiplatform framework documentation mid level tree]]
 
-![Screenshot 2023-10-01 at 11.58.35.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/25418a04-1115-4524-8eee-7bcc6720468c/a173b259-3f1b-468e-824e-acd5335b8bd7/Screenshot_2023-10-01_at_11.58.35.png)
 
 Since a black-box is represented as a @Composable function, in addition to visual elements, every function may have Logic and State that are mapped to that elements. 
 
 Each function has its own **Scope**, which is tied to its lifecycle. This scope allows to define the dependency graph required for the function logic to operate. When the black-box is no longer active the Scope gets cleared automatically along with Dependency graph, resulting in proper memory management. 
 
-![Screenshot 2023-10-01 at 12.23.57.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/25418a04-1115-4524-8eee-7bcc6720468c/aed739fb-a9ff-4e26-b8f7-0481b9a68929/Screenshot_2023-10-01_at_12.23.57.png)
+[[https://github.com/trueangle/Blackbox/blob/master/wiki/img/black_box_low_level_tree.png|alt=Blackbox Kotlin multiplatform framework documentation low level tree]]
 
 ## Components
 

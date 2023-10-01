@@ -1,32 +1,33 @@
 ### Motivation 
 The primary objective of the framework is to ensure scalability of the project, providing high reusability of code hierarchies by decoupling them from each other. This can be especially beneficial for a large projects to support parallel development by different teams. 
 
-### Solution
-This is achieved by breaking the application logic up into separate independent parts called **black-boxes**. Each black-box has a simple and strictly defined interface that hides the implementation from external context. Each black-box can be seen as a sub-application that can be used separately from the context of the app.
+### At a high level
+This is achieved by breaking the application logic up into separate independent parts called **black-boxes**. Each black-box has a simple and strictly defined interface that hides the implementation from external context. Each black-box can be seen as a sub-application that may be used separately from the context of the app.
 
-The hierarchy of black boxes forms a tree-like structure of the entire application, where each black box performs a specific task influencing the application's state at a specific moment in time.
+The hierarchy of black boxes forms a tree-like structure of the entire application, where each black box performs a specific task influencing the application's state at a specific moment in time. 
 
-To maintain reusability the following rule must be followed: the parent black box is aware of the existence of the child black box, whereas child blackboxes know nothing about the parent and the caller context. 
+To maintain reusability the following rule must be followed: the parent black box is aware its children black-boxes, whereas child black-boxes know nothing about the parent and the outer context. Hierarchy example:
 
 [[https://github.com/trueangle/Blackbox/blob/master/wiki/img/black_box_high_level_tree.png|alt=Blackbox Kotlin multiplatform framework documentation high level tree]]
 
-Any UI element can be represented as a black-box: **views, screens,** or a collection of screens organised into a **navigation flow**. These elements are defined declaratively as [@Composable](https://developer.android.com/jetpack/compose/mental-model) functions with the following interface:
+Any UI element can be represented as a black-box: views, screens, or a collection of screens organised into a navigation flow. These elements are defined declaratively as [@Composable](https://developer.android.com/jetpack/compose/mental-model) functions with the following interface:
 
 `💡 Blackbox : F(config, dependencies, io) → Composable`
 
-
-Such functions grouped by a specific domain forms a **feature**, which also follows the Blackbox principles. Every feature is a black-box that can be described by the aforementioned [@Composable](https://developer.android.com/jetpack/compose/mental-model) function. But in more complex scenarios, it can be represented as a factory class or a set of factory methods, producing different @Composables based on the Feature API.
+Such functions grouped by a specific domain forms a **Feature**, which also follows the Blackbox principles. Every feature is a black-box that can be described as the aforementioned [@Composable](https://developer.android.com/jetpack/compose/mental-model) function. But in more complex scenarios, it may be represented as a factory class or a set of factory methods, producing different [@Composable](https://developer.android.com/jetpack/compose/mental-model) based on the Feature API.
 
 [[https://github.com/trueangle/Blackbox/blob/master/wiki/img/black_box_mid_level_tree.png|alt=Blackbox Kotlin multiplatform framework documentation mid level tree]]
 
 
-Since a black-box is represented by a [@Composable](https://developer.android.com/jetpack/compose/mental-model) function, in addition to visual elements, every function may have Logic and State that are mapped to that elements. 
+In addition to visual elements, every black-box function may have business **Logic** and **State** that is mapped to these elements. Since black-box [@Composable](https://developer.android.com/jetpack/compose/mental-model) can be called multiple times during function recomposition, it is essential to have a mechanism for keeping business logic and state from being recreated at every recomposition. 
 
-Each function has its own **Scope**, which is tied to its lifecycle. This scope allows to define the dependency graph required for the function logic to operate. When the black-box is no longer active the Scope gets cleared automatically along with Dependency graph, resulting in proper memory management. 
+To address this, each function has its own **Scope** tied to its lifecycle. The **Scope** is created during function init and lives as longer as function is active surviving system configuration changes (mostly applicable for Android). **Scope** decouples the **Logic** from the user interface and serves as the appropriate place to define DI graph.
+
+When the black-box is no longer active (in more technical, [@Composable](https://developer.android.com/jetpack/compose/mental-model) leaves the composition), **Scope** gets automatically cleared along with all the objects defined in it, resulting in proper memory management.
 
 [[https://github.com/trueangle/Blackbox/blob/master/wiki/img/black_box_low_level_tree.png|alt=Blackbox Kotlin multiplatform framework documentation low level tree]]
 
-## Components
+## Component glossary.
 
 1. **View.** An abstract user interface component, that may represent a screen or a part of it.
 2. **Scope.** Lifecycle aware container that is used for creating, keeping and disposing black-box function DI graph. 
@@ -35,4 +36,3 @@ Each function has its own **Scope**, which is tied to its lifecycle. This scope 
 5. **IO.** Reactive Input/Output used for exchanging events between black-boxes.
 6. **NavigationFlow**: A component used to describe declarative navigation between black boxes.
 7. **Coordinator.** A component that encapsulates navigation logic by taking navigation details out of black-box functions, making them context-independent.
-8. **Feature**

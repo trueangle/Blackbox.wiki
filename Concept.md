@@ -21,7 +21,7 @@ Such functions grouped by a specific domain forms a **Feature**, which also foll
 
 In addition to visual elements, every black-box function may have business **Logic** and **State** that is mapped to these elements. Since black-box [@Composable](https://developer.android.com/jetpack/compose/mental-model) can be called multiple times during function recomposition, it is essential to have a mechanism for keeping business logic and state from being recreated at every recomposition. 
 
-To address this, each function has its own **Scope** tied to its lifecycle. The **Scope** is created during function init and lives as longer as function is active surviving system configuration changes (mostly applicable for Android). **Scope** decouples the **Logic** from the user interface and serves as the appropriate place to define DI graph.
+To address this, each function has its own **Scope** tied to its lifecycle. The **Scope** is created during function init and lives as long as function is active surviving system configuration changes (mostly applicable for Android). **Scope** decouples the **Logic** from the user interface and serves as the appropriate place to define DI graph.
 
 When the black-box is no longer active (in more technical, [@Composable](https://developer.android.com/jetpack/compose/mental-model) leaves the composition), **Scope** gets automatically cleared along with all the objects defined in it, resulting in proper memory management.
 

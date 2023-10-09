@@ -171,3 +171,19 @@ fun Featured(
 ```
 
 Or just use ***`rememberViewModel`***:
+`@Composable
+fun Featured(
+    modifier: Modifier,
+    dependencies: FeaturedDependencies,
+    io: FeaturedIO
+) {
+    val viewModel = rememberViewModel {
+        FeaturedViewModel(
+            repository = dependencies.movieRepository,
+            genreRepository = dependencies.genreRepository,
+            io = io
+        )
+    }
+
+ //...
+}`

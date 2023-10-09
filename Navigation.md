@@ -15,6 +15,8 @@ Features:
 7. Preserves navigation state across app launches in Android and iOS . 
 8. Unlimited number of navigation nesting level.
 
+***
+
 There are 4 simple steps to define navigation between different Views using NavigationFlow:
 
 1. Create black-box Views 

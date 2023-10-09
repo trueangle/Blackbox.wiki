@@ -169,9 +169,9 @@ fun Featured(
  //...
 }
 ```
-
-Or just use ***`rememberViewModel`***:
-`@Composable
+Or just use rememberViewModel:
+```kotlin
+@Composable
 fun Featured(
     modifier: Modifier,
     dependencies: FeaturedDependencies,
@@ -186,4 +186,5 @@ fun Featured(
     }
 
  //...
-}`
+}
+```

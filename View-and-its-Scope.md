@@ -5,7 +5,7 @@ One of the main objective of the Blackbox framework is to maximise reusability o
 Based on this, the Blackbox framework eliminates the need for terms like screens, screen sections, windows, and the like. Instead, everything is categorised as simply a **View**, and there are only two types of it:
 
 1. **View**: represents a portion of the UI, which may include child elements or not. The same view can be any size: a segment of a screen or take a whole. It can be an item of some list or a popup.
-2. **NavigationFlow**: represents series of **Views** organised into a navigation flow.
+2. **[NavigationFlow](https://github.com/trueangle/Blackbox/wiki/Navigation#navigation-flow)**: represents series of **Views** organised into a navigation.
 
 ### View as a black-box
 
@@ -21,14 +21,17 @@ None of these parameters is required, but in general, most of the black-box argu
 
 To maximise reusability and customisation it is encouraged to define a @Modifier as an additional function parameter.
 
-To be consistent with the **Blackbox** principles, each black-box function must conform to the following rules:
+<br/>
 
-1. The parent function is aware of all the children and their interface. The parent knows nothing about child implementation.
-2. The function should not be aware of outer context, for instance parent view or navigation.
-3. The function input/output should know nothing about navigation context.
-4. Pass only dependencies that are required the function to operate.
+> To be consistent with the **Blackbox** principles, each black-box function must conform to the following rules:
+>
+> 1. The parent function is aware of all the children and their interface. The parent knows nothing about child implementation.
+> 2. The function should not be aware of outer context, for instance parent view or navigation.
+> 3. The function input/output should know nothing about navigation context.
+> 4. Pass only dependencies that are required the function to operate.
 
-Here’s example TicketSummary view implemented as a black-box from sample MovieApp
+<br/>
+Here’s example TicketSummary view black-box interface taken from sample MovieApp
 
 ```kotlin
 sealed interface TicketSummaryOutput {
@@ -66,6 +69,8 @@ fun TicketSummary(
 ```
 
 Since Ticket Summary is @Composable function you must ensure the arguments are treated as stable by Compose Runtime to avoid performance issues. [More about stability of the Compose functions.](https://developer.android.com/jetpack/compose/performance/stability)
+
+<br/>
 
 ## Scope
 
@@ -141,6 +146,8 @@ fun App(appDependencies: AppDependencies) {
 ```
 
 Scopes are shared within one Navigation route by default. To support multiple scopes tied to some function, the Scopes must be unique. Use unique objects or a unique key passed to the rememberScope to distinguish different scopes. 
+
+<br/>
 
 ## Custom architecture components
 

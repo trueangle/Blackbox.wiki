@@ -45,6 +45,7 @@ sealed interface TicketSummaryInput {
 
 class TicketSummaryIO : IO<TicketSummaryInput, TicketSummaryOutput>()
 
+@Immutable
 class TicketSummaryConfig(
     val movieName: String,
     val cinema: Cinema,
@@ -163,8 +164,10 @@ fun Featured(
     io: FeaturedIO
 ) {
     val viewModel = rememberScope {
+        // Predefined Scope for holding ViewModelInstance
         ViewModelScope {
-						// You can define local dependencies here
+
+	// You can define local dependencies here
 
             FeaturedViewModel(
                 repository = dependencies.movieRepository,

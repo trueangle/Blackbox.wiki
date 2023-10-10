@@ -28,8 +28,8 @@ To maximise reusability and customisation it is encouraged to define a @Modifier
 > To be consistent with the **Blackbox** principles, each black-box function must conform to the following rules:
 >
 > 1. The parent function is aware of all the children and their interface. The parent knows nothing about child implementation.
-> 2. The function should not be aware of outer context, for instance parent view or navigation.
-> 3. The function input/output should know nothing about navigation context.
+> 2. The function should not be aware of outer context.
+> 3. The function's input/output should know nothing about navigation context.
 > 4. Pass only dependencies that are required the function to operate.
 
 <br/>

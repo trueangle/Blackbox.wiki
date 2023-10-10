@@ -7,7 +7,9 @@ Based on this, the Blackbox framework eliminates the need for terms like screens
 1. **View**: represents a portion of the UI, which may include child elements or not. The same view can be any size: a segment of a screen or take a whole. It can be an item of some list or a popup.
 2. **[NavigationFlow](https://github.com/trueangle/Blackbox/wiki/Navigation#navigation-flow)**: represents series of **Views** organised into a navigation.
 
-### View as a black-box
+<br/>
+
+## View as a black-box
 
 Every View or NavigationFlow can be seen as **black-box** represented by @Composable function of the following interface:
 

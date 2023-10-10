@@ -145,7 +145,7 @@ fun App(appDependencies: AppDependencies) {
 }
 ```
 
-Scopes are shared within one Navigation route by default. To support multiple scopes tied to some function, the Scopes must be unique. Use unique objects or a unique key passed to the rememberScope to distinguish different scopes. 
+Scopes are shared within one Navigation route by default. To support multiple scopes tied to some function, the Scopes must be unique. Use unique objects or an unique key passed to the rememberScope to distinguish different scopes. 
 
 <br/>
 

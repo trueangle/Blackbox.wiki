@@ -15,26 +15,28 @@ Features:
 7. Preserves navigation state across app launches in Android and iOS . 
 8. Unlimited number of navigation nesting level.
 
-***
+<br/>
 
 There are 4 simple steps to define navigation between different Views using NavigationFlow:
 
-1. Create black-box Views 
-2. Describe navigation logic
-3. Create FlowScope for holding navigation logic and scoped dependencies
-4. Declare NavigationFlow scenes and assign unique URI-like routes
+1. **Create black-box Views**
+2. **Describe navigation logic**
+3. **Create FlowScope for holding navigation logic and scoped dependencies**
+4. **Declare NavigationFlow scenes and assign unique URI-like routes**
 
 Let’s go through all the steps by looking on the implementation of Home in sample MovieApp.
 
- 
+<br/> 
 
-**Create black-box Views**
+## Create black-box Views
 
 App’s Home contains Bottom Navigation with three menu items. Each item correspond to the following black-boxes presented as full size Screens: 
 
 1. ***`CinemaList`*** (modifier, config, io)
 2. ***`Seats`*** (modifier, dependencies, io) 
 3. ***`TicketSummary`*** (modifier, config, dependencies, io)
+
+<br/>
 
 ## **Describe navigation logic**
 
@@ -48,16 +50,7 @@ If the app has navigation nesting, where one black-box with NavigationFlow conta
 
 ![Blackbox navigation structure](https://github.com/trueangle/Blackbox/raw/master/wiki/img/black_box_navigation_structure.png)
 
-Example of IO Featured.
-
-```kotlin
-sealed interface FeaturedOutput {
-    data class OnMovieClick(val movie: Movie, val dominantColors: Pair<Color, Color>) : FeaturedOutp
-    data class OnBuyTicketClick(val movie: Movie) : FeaturedOutput
-}
-
-class FeaturedIO : IO<Nothing, FeaturedOutput>()
-```
+<br/>
 
 The coordinator is defined by extending base Coordinator class. Its API is pretty straightforward:
 
@@ -109,21 +102,19 @@ For switching between different destinations, Navigator generally have two metho
 1. navigateTo()
 2. back()
 
-Example of NavigateTo method
+Back to the example, to switch between different menu items of Bottom Navigation, HomeCoordinator has a callback method which is called every time the bottom navigation item is clicked.
 
 ```kotlin
 internal class HomeCoordinator(
-    private val homeIO: HomeIO,
-    private val featuredIO: FeaturedIO,
-    private val trendingIO: TrendingIO,
+    //..
 ) : Coordinator() {
 
-//..
+   //..
 
-		fun onBottomNavActionClick(clickedTabRoute: HomeRoutes) {
+fun onBottomNavActionClick(clickedTabRoute: HomeRoutes) {
         when (clickedTabRoute) {
-			      HomeRoutes.Featured -> navigator.navigateTo(
-                route = HomeRoutes.Featured.routePattern, // The destination 
+	    HomeRoutes.Featured -> navigator.navigateTo(
+                route = HomeRoutes.Featured.routePattern, // The result destination 
                 routeOptions = RouteOptions(
                     popUpTo = RouteOptions.PopUpTo( 
                         route = HomeRoutes.Featured.routePattern, // The destination of popUpTo
@@ -131,8 +122,7 @@ internal class HomeCoordinator(
                     )
                 )
             )
-
-		        //..
+        //..
         }
     }
 

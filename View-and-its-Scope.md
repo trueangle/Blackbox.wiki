@@ -132,9 +132,7 @@ internal class AppScope(appDependencies: AppDependencies) : FlowScope() {
 
     val ticketingFactory by lazy { TicketingFactory(TicketingDependencies(httpClient = appDependencies.httpClient)) }
 
-    init {
-        coordinator { AppCoordinator(homeIO, ticketingFlowIO, authIO) }
-    }
+    override val coordinator by lazy { AppCoordinator(homeIO, ticketingFlowIO, authIO, movieDetailsIO, config) }
 }
 ```
 

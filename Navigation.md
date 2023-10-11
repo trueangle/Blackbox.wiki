@@ -20,8 +20,8 @@ Features:
 There are 4 simple steps to define navigation between different Views using NavigationFlow:
 
 1. **Create black-box Views**
-2. **Describe navigation logic**
-3. **Describe Navigation DI**
+2. **Write navigation logic**
+3. **Declare Navigation DI**
 4. **Declare NavigationFlow scenes and assign unique URI-like routes**
 
 Let’s go through all the steps by looking on the implementation of Home in sample MovieApp.
@@ -102,7 +102,7 @@ For switching between different destinations, Navigator generally have two metho
 1. navigateTo()
 2. back()
 
-Back to the example, to switch between different menu items of Bottom Navigation, HomeCoordinator has a callback method which is called every time the bottom navigation item is clicked.
+Back to the movieApp example, to switch between different menu items of Bottom Navigation, HomeCoordinator has a callback method which is called every time the bottom navigation item is clicked.
 
 ```kotlin
 internal class HomeCoordinator(
@@ -130,7 +130,10 @@ fun onBottomNavActionClick(clickedTabRoute: HomeRoutes) {
 }
 ```
 
-## Create FlowScope
+## Declare Navigation DI
+
+
+
 
 ## Declare NavigationFlow
 
@@ -138,7 +141,7 @@ fun onBottomNavActionClick(clickedTabRoute: HomeRoutes) {
 @Composable
 internal fun Home(modifier: Modifier, dependencies: HomeDependencies, homeIO: HomeIO) {
 
-		// Scope that holds na
+    // Scope that holds Coordinator and DI
     val homeScope = rememberScope { HomeScope(dependencies, homeIO) }
 
     Scaffold(
@@ -147,20 +150,21 @@ internal fun Home(modifier: Modifier, dependencies: HomeDependencies, homeIO: Ho
     ) {
         NavigationFlow(
             modifier = Modifier.fillMaxSize(),
-						// Initial route
+	    // Initial route
             startDestination = HomeRoutes.BottomBar.Featured.RoutePattern,
-						// Coordinator that decouples navigation logic from UI
+	    // Coordinator that decouples navigation logic from UI
             coordinator = homeScope.coordinator,
-						// Whether to persist navigation state between app launches
+	    // Whether to persist navigation state between app launches
             persistNavState = true
         ) {
-					 // can be scene or dialog
-					 scene(
-								// Scene's route path
-								route = HomeRoutes.BottomBar.Featured.RoutePattern,
-								// Navigation transition for this scene, this is optional
-							  navTransition = NavTransition()
-						) {
+	    // can be scene or dialog
+		scene(
+		        // Scene's route path
+			route = HomeRoutes.BottomBar.Featured.RoutePattern,
+		        // Navigation transition for this scene, this is optional
+			navTransition = NavTransition()
+		) {
+		// Scene content
                 Featured(
                     modifier = Modifier,
                     dependencies = homeScope.featuredModuleDependencies,
@@ -168,7 +172,7 @@ internal fun Home(modifier: Modifier, dependencies: HomeDependencies, homeIO: Ho
                 )
             }
 
-	          // ...
+           // ...
         }
     }
 }

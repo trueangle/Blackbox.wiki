@@ -1,5 +1,3 @@
-## Navigation Flow
-
 To support switching between different Views, Blackbox framework defines a @Composable component called NavigationFlow. 
 
 **NavigationFlow** is a container presenting series of Views organised into a navigation flow. It provides a declarative description of app Navigation. NavigationFlow is based on fork of Tlaster/PreCompose fully Multiplatform navigation library. The framework uses the navigation library by providing versatile architecture extensions on top of it.  

@@ -102,9 +102,7 @@ The Navigator implementation is based on a Stack data structure. To switch betwe
 Back to the movieApp example, to switch between different menu items of Bottom Navigation, HomeCoordinator has a callback method which is called every time the bottom navigation item is clicked.
 
 ```kotlin
-internal class HomeCoordinator(
-    //..
-) : Coordinator() {
+internal class HomeCoordinator(/*..*/) : Coordinator() {
 
    //..
 

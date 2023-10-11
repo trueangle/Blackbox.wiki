@@ -1,8 +1,9 @@
 ### Motivation 
 The primary objective of the framework is to ensure scalability of the project, providing high reusability of code hierarchies by decoupling them from each other. This can be especially beneficial for a large projects to support parallel development by different teams. 
+For small projects or MVP’s, the framework provides tools, facilitating rapid development by enabling the to be scale-ready right from the start.
 
 ### At a high level
-This is achieved by breaking the application logic up into separate independent parts called **black-boxes**. Each black-box has a simple and strictly defined interface that hides the implementation from external context. Each black-box can be seen as a sub-application that may be used separately from the context of the app.
+This is achieved by breaking the application logic up into separate independent parts called black-boxes. Each black-box has a simple and strictly defined interface that hides the implementation from external context. Each black-box can be seen as a sub-application that may be used separately from the context of the app.
 
 The hierarchy of black boxes forms a tree-like structure of the entire application, where each black box performs a specific task influencing the application's state at a specific moment in time. 
 

@@ -1,6 +1,3 @@
-
-## Deeplinks
-
 The deeplink implementation is pretty straightforward. Deeplinks are just plain black-box config parameters. To make the app handle them, let’s define top level-config for the App entry point and pass it to app’s root coordinator.
 
 ```kotlin

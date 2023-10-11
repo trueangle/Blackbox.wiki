@@ -30,7 +30,7 @@ Let’s go through all the steps by looking on the implementation of Home in sam
 
 ## Create navigation destinations
 
-MovieApp's Home view contains Bottom Navigation with three menu items. Each item correspond to the following black-boxes presented as full size screens: 
+MovieApp's Home view contains Bottom Navigation with three menu items. Each item correspond to the following black-box Views presented as full size screens: 
 
 1. ***`CinemaList`*** (modifier, config, io)
 2. ***`Seats`*** (modifier, dependencies, io) 

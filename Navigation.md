@@ -155,7 +155,7 @@ internal class HomeScope(
     override val coordinator by lazy { HomeCoordinator(homeIO, featuredIO, trendingIO) }
 }
 ```
-There are simple scenarios where navigation implementation doesn’t require to declare Scope and DI. To support that, there is a predefined component called BasicCoordinator. The component does not have any implementation, it only provides navigator instance. To the component in your black-box, just call:
+There are simple scenarios where navigation implementation doesn’t require to declare Scope and DI. To support that, there is a predefined component called BasicCoordinator. The component does not have any implementation, it only provides navigator instance. To use the component in your black-box, just call:
 
 ```kotlin
 val coordinator = rememberCoordinator(key = "AuthFlowCoordinator") { BasicCoordinator() }

@@ -127,6 +127,8 @@ fun onBottomNavActionClick(clickedTabRoute: HomeRoutes) {
 }
 ```
 
+<br/>
+
 ## Declare Navigation DI
 The movieApp uses custom Scope component for declaring DI hierarchy of NavigationFlow. To do so, it extends base component class FlowScope. FlowScope is an extension of ViewScope designed to hold a coordinator instance and automatically manage its lifecycle.
 ```kotlin

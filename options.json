@@ -7,11 +7,11 @@
   "rules": {
     "exclude": [],
     "order": [
+      "Home.md",
       "Concept.md",
       "View-and-its-Scope.md",
-      "Navigation.md",
-      "Multi‐module.md",
-      "Home.md"
+      "Navigation:-Deeplinks.md",
+      "Multi‐module.md"
     ]
   },
   "separator": ":-",

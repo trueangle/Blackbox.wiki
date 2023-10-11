@@ -97,11 +97,10 @@ private fun handleFeaturedIO() {
 }
 ```
 
-For switching between different destinations, Navigator generally have two methods:
+The Navigator implementation is based on a Stack data structure. To switch between destinations there are two useful methods:
 
-1. navigateTo()
-2. back()
-
+1. navigateTo() —  pushes an item on top of a navigation stack. The method has RouteOptions for more precise stack management.
+2. back() — pops an item from the stack.
 Back to the movieApp example, to switch between different menu items of Bottom Navigation, HomeCoordinator has a callback method which is called every time the bottom navigation item is clicked.
 
 ```kotlin
@@ -131,12 +130,42 @@ fun onBottomNavActionClick(clickedTabRoute: HomeRoutes) {
 ```
 
 ## Declare Navigation DI
+The movieApp uses custom Scope component for declaring DI hierarchy of NavigationFlow. To do so, it extends base component class FlowScope. FlowScope is an extension of ViewScope designed to hold a coordinator instance and automatically manage its lifecycle.
+```kotlin
+internal class HomeScope(
+    homeDependencies: HomeDependencies,
+    homeIO: HomeIO
+) : FlowScope() {
 
+    val featuredIO by lazy { FeaturedIO() }
+    val trendingIO by lazy { TrendingIO() }
 
+    val featuredModuleDependencies by lazy {
+        FeaturedDependencies(
+            homeDependencies.movieRepository,
+            homeDependencies.genreRepository
+        )
+    }
 
+    val trendingDependencies by lazy { TrendingDependencies(homeDependencies.movieRepository) }
+    val watchlistDependencies by lazy { WatchlistDependencies(homeDependencies.movieRepository) }
+
+    val ticketingFactory = homeDependencies.ticketingFactory
+
+    override val coordinator by lazy { HomeCoordinator(homeIO, featuredIO, trendingIO) }
+}
+```
+There are simple scenarios where navigation implementation doesn’t require to declare Scope and DI. To support that, there is a predefined component called BasicCoordinator. The component does not have any implementation, it only provides navigator instance. To the component in your black-box, just call:
+
+```kotlin
+val coordinator = rememberCoordinator(key = "AuthFlowCoordinator") { BasicCoordinator() }
+//..
+coordinator.navigator.navigateTo("/some_route")
+```
+<br/>
 
 ## Declare NavigationFlow
-
+The last step is to put it all together and declare @Composable function for Home black-box. 
 ```kotlin
 @Composable
 internal fun Home(modifier: Modifier, dependencies: HomeDependencies, homeIO: HomeIO) {

@@ -19,7 +19,7 @@ Features:
 
 There are 4 simple steps to define navigation between different Views using NavigationFlow:
 
-1. **Create black-box Views**
+1. **Create navigation destinations**
 2. **Write navigation logic**
 3. **Declare Navigation DI**
 4. **Declare NavigationFlow scenes and assign unique URI-like routes**
@@ -28,9 +28,9 @@ Let’s go through all the steps by looking on the implementation of Home in sam
 
 <br/> 
 
-## Create black-box Views
+## Create navigation destinations
 
-App’s Home contains Bottom Navigation with three menu items. Each item correspond to the following black-boxes presented as full size Screens: 
+MovieApp's Home view contains Bottom Navigation with three menu items. Each item correspond to the following black-boxes presented as full size screens: 
 
 1. ***`CinemaList`*** (modifier, config, io)
 2. ***`Seats`*** (modifier, dependencies, io) 

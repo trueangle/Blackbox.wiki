@@ -21,7 +21,7 @@ There are 4 simple steps to define navigation between different Views using Navi
 
 1. **Create black-box Views**
 2. **Describe navigation logic**
-3. **Create FlowScope for holding navigation logic and scoped dependencies**
+3. **Describe Navigation DI**
 4. **Declare NavigationFlow scenes and assign unique URI-like routes**
 
 Let’s go through all the steps by looking on the implementation of Home in sample MovieApp.

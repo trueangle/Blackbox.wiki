@@ -204,9 +204,3 @@ internal fun Home(modifier: Modifier, dependencies: HomeDependencies, homeIO: Ho
     }
 }
 ```
-
-## Save state
-
-### Android
-
-### iOS

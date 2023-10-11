@@ -54,8 +54,8 @@ If the app has navigation nesting, where one black-box with NavigationFlow conta
 
 The coordinator is defined by extending base Coordinator class. Its API is pretty straightforward:
 
-1. navigator: Navigator — an interface for controlling NavigationFlow, it has useful methods for navigating between destinations.
-2. coroutineScope: CoroutineScope — for tasks that requires async execution. It means that Coordinator may have a logic for complex navigation scenarios. You may also want to save navigation state in database or be able to perform some long running operation.
+1. navigator: Navigator — an interface for controlling NavigationFlow, it has useful methods for controlling navigation back stack.
+2. coroutineScope: CoroutineScope — for tasks that requires async execution. Coordinator may have a logic for complex navigation scenarios. You may also want to save navigation state in database or be able to perform some long running operation.
 3. onDestroy() — the callback that signals the coordinator is about to be destroyed along with black-box scope.
 
 Example of HomeCoordinator, here’s how Featured output is handled. 

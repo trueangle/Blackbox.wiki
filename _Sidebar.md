@@ -1,7 +1,7 @@
-  * [About](./About)
   * [Concept](./Concept)
   * [View and its Scope](./View-and-its-Scope)
   * [Navigation](./Navigation)
+    * [Deeplinks](./Navigation%3A-Deeplinks)
   * [Multi‐module](./Multi‐module)
   * [Home](./Home)
 

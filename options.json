@@ -7,7 +7,6 @@
   "rules": {
     "exclude": [],
     "order": [
-      "About.md",
       "Concept.md",
       "View-and-its-Scope.md",
       "Navigation.md",

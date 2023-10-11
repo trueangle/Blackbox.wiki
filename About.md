@@ -1,6 +1,6 @@
 ## What is Blackbox?
 
-A lightweight framework that includes a set of architecture tools and approaches for building scalable, fully multiplatform applications (iOS, Android, Desktop, Web) by leveraging Jetpack Compose Multiplatform.
+A lightweight framework that includes a set of architecture tools and approaches for building scalable, fully multiplatform applications (iOS, Android, Desktop, Web) by leveraging Compose Multiplatform.
 
 <br/>
 

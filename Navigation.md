@@ -30,9 +30,9 @@ Let’s go through all the steps by looking on the implementation of Home in sam
 
 MovieApp's Home view contains Bottom Navigation with three menu items. Each item correspond to the following black-box Views presented as full size screens: 
 
-1. ***`CinemaList`*** (modifier, config, io)
-2. ***`Seats`*** (modifier, dependencies, io) 
-3. ***`TicketSummary`*** (modifier, config, dependencies, io)
+1. [CinemaList(modifier, config, io)](https://github.com/trueangle/Blackbox/blob/master/sample/movie/ticketing/src/commonMain/kotlin/io/github/trueangle/blackbox/sample/movie/ticketing/ui/cinema/CinemaList.kt)
+2. [Seats(modifier, dependencies, io) ](https://github.com/trueangle/Blackbox/blob/master/sample/movie/ticketing/src/commonMain/kotlin/io/github/trueangle/blackbox/sample/movie/ticketing/ui/seats/Seats.kt)
+3. [TicketSummary(modifier, config, dependencies, io)](https://github.com/trueangle/Blackbox/blob/master/sample/movie/ticketing/src/commonMain/kotlin/io/github/trueangle/blackbox/sample/movie/ticketing/ui/summary/TicketSummary.kt)
 
 <br/>
 
@@ -56,7 +56,7 @@ The coordinator is defined by extending base Coordinator class. Its API is prett
 2. coroutineScope: CoroutineScope — for tasks that requires async execution. Coordinator may have a logic for complex navigation scenarios. You may also want to save navigation state in database or be able to perform some long running operation.
 3. onDestroy() — the callback that signals the coordinator is about to be destroyed along with black-box scope.
 
-Example of HomeCoordinator, here’s how Featured output is handled. 
+Example of [HomeCoordinator](https://github.com/trueangle/Blackbox/blob/master/sample/movie/sharedApp/src/commonMain/kotlin/io/github/trueangle/blackbox/sample/movie/shared/ui/home/HomeCoordinatoir.kt), here’s how Featured output is handled. 
 
 ```kotlin
 internal class HomeCoordinator(
@@ -128,7 +128,7 @@ fun onBottomNavActionClick(clickedTabRoute: HomeRoutes) {
 <br/>
 
 ## Declare Navigation DI
-The movieApp uses custom Scope component for declaring DI hierarchy of NavigationFlow. To do so, it extends base component class FlowScope. FlowScope is an extension of ViewScope designed to hold a coordinator instance and automatically manage its lifecycle.
+The movieApp uses custom [HomeScope](https://github.com/trueangle/Blackbox/blob/master/sample/movie/sharedApp/src/commonMain/kotlin/io/github/trueangle/blackbox/sample/movie/shared/ui/home/HomeScope.kt) component for declaring DI hierarchy of NavigationFlow. To do so, it extends base component class FlowScope. FlowScope is an extension of ViewScope designed to hold a coordinator instance and automatically manage its lifecycle.
 ```kotlin
 internal class HomeScope(
     homeDependencies: HomeDependencies,
@@ -163,7 +163,7 @@ coordinator.navigator.navigateTo("/some_route")
 <br/>
 
 ## Declare NavigationFlow
-The last step is to put it all together and declare @Composable function for Home black-box. 
+The last step is to put it all together and declare @Composable function for [Home black-box](https://github.com/trueangle/Blackbox/blob/master/sample/movie/sharedApp/src/commonMain/kotlin/io/github/trueangle/blackbox/sample/movie/shared/ui/home/Home.kt)
 ```kotlin
 @Composable
 internal fun Home(modifier: Modifier, dependencies: HomeDependencies, homeIO: HomeIO) {

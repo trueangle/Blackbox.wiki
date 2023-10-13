@@ -19,21 +19,34 @@ class MainActivity : PreComposeActivity() {
         }
     }
 }
-
 ```
 ## iOS
 
-For iosMain target there is PreComposeAppController. You can call the controller wherever you want in your existing iOS app navigation or set it up as window.rootViewController in your AppDelegate or SceneDelegate. 
+For iosMain target there is PreComposeAppController. 
 ```kotlin
 fun createBlackBoxApp() = PreComposeAppController {
     // call your app @Composable entry point here
 }
 ```
+You can call the controller wherever you want in your existing iOS app navigation or set it up as window.rootViewController in your AppDelegate or SceneDelegate. 
+```swift
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
 
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+       
+        window = UIWindow(frame: UIScreen.main.bounds)
+        window?.rootViewController = YourEntryPointFileKt.createBlackBoxApp()
+        window?.makeKeyAndVisible()
+
+        return true
+    }
+}
+```
+
+PreComposeAppController provides API methods for saving app state using NsUserActivity. To learn more about it, please refer [Navigation: State save](https://github.com/trueangle/Blackbox/wiki/Navigation%3A-Save-state) wiki page. 
 [Full example of Scene Delegate app setup that is completely written in Kotlin.](https://github.com/trueangle/Blackbox/blob/master/sample/movie/sharedApp/src/iosMain/kotlin/io/github/trueangle/blackbox/sample/movie/shared/MovieAppSceneDelegate.kt)
-
-PreComposeAppController provides API methods for saving app state using NsUserActivity. To learn more about it, please refer [Navigation: State save](https://github.com/trueangle/Blackbox/wiki/Navigation%3A-Save-state) wiki page.
-
 
 
 ## Desktop (JVM)

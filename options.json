@@ -8,9 +8,10 @@
     "exclude": [],
     "order": [
       "Home.md",
+      "Setup.md",
       "Concept.md",
       "View-and-its-Scope.md",
-      "Navigation:-Deeplinks.md",
+      "Navigation.md",
       "Multi‐module.md"
     ]
   },

@@ -7,7 +7,7 @@ Add the dependency in your common module's commonMain sourceSet
 ## Android
 Blackbox framework is built on top of [PreCompose library fork](https://github.com/trueangle/PreCompose). So, it uses the original entry points supplied by PreCompose package.
 
-For Android target simply extend your app's activity with PreComposeActivity from the framework's package.
+For androidMain target simply extend your app's activity with PreComposeActivity from the framework's package.
 
 ```kotlin
 class MainActivity : PreComposeActivity() {
@@ -23,7 +23,7 @@ class MainActivity : PreComposeActivity() {
 ```
 ## iOS
 
-For iOS target there is PreComposeAppController. You can call the controller wherever you want in your existing iOS app navigation or set it up as window.rootViewController in your AppDelegate or SceneDelegate.
+For iosMain target there is PreComposeAppController. You can call the controller wherever you want in your existing iOS app navigation or set it up as window.rootViewController in your AppDelegate or SceneDelegate.
 
 ```kotlin
 val appController = PreComposeAppController() {
@@ -43,7 +43,7 @@ PreComposeAppController provides API methods for saving app state using NsUserAc
 
 
 ## Desktop (JVM)
-
+Use PreComposeWindow for jvmMain target
 ```kotlin
 fun main() = application {
     PreComposeWindow(

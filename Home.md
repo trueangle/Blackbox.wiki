@@ -2,7 +2,19 @@
 
 A lightweight framework that includes a set of architecture tools and approaches for building scalable, fully multiplatform applications (iOS, Android, Desktop, Web) by leveraging Compose Multiplatform.
 
+## Motivation
+The primary objective of the framework is to ensure scalability of the project, providing high reusability of code hierarchies by decoupling them from each other. This can be especially beneficial for a large projects to support parallel development by different teams. For small projects or MVP’s, the framework provides tools, facilitating rapid development by enabling such projects to be scale-ready right from the start.
 <br/>
+
+This is achieved by breaking the application logic down into separate independent parts called black-boxes. Each black-box has a simple and strictly defined interface that hides the implementation from external context. Each black-box can be seen as a sub-application that may be used separately from the app context.
+
+To learn more about concepts, [refer to wiki documentation.](https://github.com/trueangle/Blackbox/wiki/Concept)
+
+<img src="https://github.com/trueangle/Blackbox/blob/master/wiki/img/black-box-intro-tree.png" alt="The Blackbox app at a high level" width="900"/>
+
+
+
+
 
 ## What benefits Blackbox aims to deliver?
 
@@ -31,3 +43,10 @@ A lightweight framework that includes a set of architecture tools and approaches
 1. Only basic Kotlin knowledge. No Android platform knowledge is required.  
 2. Single UIViewController as an entry point. 
 3. Scene based state preservation support.
+
+
+## Sample app
+To get familiar with the concept it is encouraged to referer to [sample/MovieApp](https://github.com/trueangle/Blackbox/tree/master/sample). The app contains typical use-cases implemented with respect to [Blackbox principles](https://github.com/trueangle/Blackbox/wiki/Concept). Such as: project modularisation, feature decoupling, complex navigation scenarios, complex Compose Multiplatform views and many more.
+
+
+## Support project

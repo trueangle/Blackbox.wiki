@@ -10,7 +10,7 @@ This is achieved by breaking the application logic down into separate independen
 
 To learn more about concepts, [refer to wiki documentation.](https://github.com/trueangle/Blackbox/wiki/Concept)
 
-<img src="https://github.com/trueangle/Blackbox/blob/master/wiki/img/black-box-intro-tree.png" alt="The Blackbox app at a high level" width="900"/>
+<img src="https://github.com/trueangle/Blackbox/blob/master/wiki/img/black-box-intro-tree.png" alt="The Blackbox app at a high level" width="800"/>
 
 
 

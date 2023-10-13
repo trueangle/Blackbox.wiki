@@ -40,7 +40,7 @@ To learn more about concepts, [refer to wiki documentation.](https://github.com/
 3. Scene based state preservation support.
 
 ## Setup
-Please refer to the Setup wiki page.
+[Please refer to Setup wiki page.](https://github.com/trueangle/Blackbox/wiki/Setup)
 
 
 ## Sample app

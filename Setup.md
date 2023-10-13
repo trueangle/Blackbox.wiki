@@ -4,12 +4,13 @@ Add the dependency in your common module's commonMain sourceSet
 
 ```implementation("io.github.trueangle:blackbox:LATEST_VERSION")```
 
-
 ## Android
-Simply extend your app's activity with BlackboxActivity from the framework's package.
+Blackbox framework is built on top of [PreCompose library fork](https://github.com/trueangle/PreCompose). So, it uses the original entry points supplied by PreCompose package.
+
+For Android target simply extend your app's activity with PreComposeActivity from the framework's package.
 
 ```kotlin
-class MainActivity : BlackboxActivity() {
+class MainActivity : PreComposeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -21,3 +22,17 @@ class MainActivity : BlackboxActivity() {
 
 ```
 ## iOS
+
+For iOS target there is PreComposeAppController. You can call the controller wherever you want in your app navigation or set it up as window.rootViewController in your AppDelegate or SceneDelegate. [Example of Scene Delegate app setup fully written in Kotlin.](https://github.com/trueangle/Blackbox/blob/master/sample/movie/sharedApp/src/iosMain/kotlin/io/github/trueangle/blackbox/sample/movie/shared/MovieAppSceneDelegate.kt)
+
+```kotlin
+ PreComposeAppController() {
+    // call your app @Composable entry point here
+ }
+```
+
+PreComposeAppController provides API methods for saving app state using NsUserActivity. To learn more about it, please [refer to the corresponding wiki page.](https://github.com/trueangle/Blackbox/wiki/Navigation%3A-Save-state)
+
+
+
+## Desktop (JVM)

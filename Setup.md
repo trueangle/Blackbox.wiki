@@ -38,8 +38,21 @@ window?.makeKeyAndVisible()
 
 [Full example of Scene Delegate app setup that is completely written in Kotlin.](https://github.com/trueangle/Blackbox/blob/master/sample/movie/sharedApp/src/iosMain/kotlin/io/github/trueangle/blackbox/sample/movie/shared/MovieAppSceneDelegate.kt)
 
-PreComposeAppController provides API methods for saving app state using NsUserActivity. To learn more about it, please [refer Navigation: State save wiki page.](https://github.com/trueangle/Blackbox/wiki/Navigation%3A-Save-state)
+PreComposeAppController provides API methods for saving app state using NsUserActivity. To learn more about it, please refer [Navigation: State save](https://github.com/trueangle/Blackbox/wiki/Navigation%3A-Save-state) wiki page.
 
 
 
 ## Desktop (JVM)
+
+```kotlin
+fun main() = application {
+    PreComposeWindow(
+        title = "Blackbox App",
+        onCloseRequest = {
+            exitApplication()
+        },
+    ) {
+         // call your app @Composable entry point here
+    }
+}
+```

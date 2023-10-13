@@ -13,10 +13,7 @@ To learn more about concepts, [refer to wiki documentation.](https://github.com/
 <img src="https://github.com/trueangle/Blackbox/blob/master/wiki/img/black-box-intro-tree.png" alt="The Blackbox app at a high level" width="800"/>
 
 
-
-
-
-## What benefits Blackbox aims to deliver?
+## Features
 
 1. Scalability by breaking an application down into independent components (aka **black-boxes**) with a simple interface that hides implementation details from the outer context. 
 2. High reusability of the code hierarchies: feature modules, navigation flows and views. 
@@ -26,7 +23,6 @@ To learn more about concepts, [refer to wiki documentation.](https://github.com/
 7. Simple declarative navigation with deep links support, linear and modal navigation with unlimited levels of nesting.
 8. Simple constructor based DI. Each DI module is tied to a scope of a black box and gets automatically destroyed when the component is no longer active.
 
-<br/>
 
 ## Benefits for Android developers
 
@@ -36,7 +32,6 @@ To learn more about concepts, [refer to wiki documentation.](https://github.com/
 4. Lifecycle aware components and surviving configuration changes.
 5. Edge-to-edge support.
 
-<br/>
 
 ## Benefits for iOS developers
 
@@ -44,9 +39,11 @@ To learn more about concepts, [refer to wiki documentation.](https://github.com/
 2. Single UIViewController as an entry point. 
 3. Scene based state preservation support.
 
+## Setup
+Please refer to the Setup wiki page.
+
 
 ## Sample app
 To get familiar with the concept it is encouraged to referer to [sample/MovieApp](https://github.com/trueangle/Blackbox/tree/master/sample). The app contains typical use-cases implemented with respect to [Blackbox principles](https://github.com/trueangle/Blackbox/wiki/Concept). Such as: project modularisation, feature decoupling, complex navigation scenarios, complex Compose Multiplatform views and many more.
 
 
-## Support project

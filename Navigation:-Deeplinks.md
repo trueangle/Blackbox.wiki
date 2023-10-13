@@ -45,24 +45,21 @@ To make it work on Android. Specify the corresponding intent filter into Android
 
 ```kotlin
 <intent-filter
-                android:autoVerify="true"
-                android:label="Deeplink">
-
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="app"
-                    android:scheme="movie" />
-            </intent-filter>
+   android:autoVerify="true"
+   android:label="Deeplink">
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.DEFAULT" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data
+         android:host="app"
+         android:scheme="movie" />
+</intent-filter>
 ```
 
 In MainActivity.kt, pass the intent param to the AppConfig()
 
 ```kotlin
-class MainActivity : PreComposeActivity() {
+class MainActivity : BlackboxActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -95,7 +92,7 @@ In your AppSceneDelegate retrieve urlContext and pass the deeplink in app contro
 
 ```kotlin
 // Will be called when app is not running	
-	override fun scene(
+override fun scene(
         scene: UIScene,
         willConnectToSession: UISceneSession,
         options: UISceneConnectionOptions

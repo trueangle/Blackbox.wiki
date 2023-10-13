@@ -23,17 +23,11 @@ class MainActivity : PreComposeActivity() {
 ```
 ## iOS
 
-For iosMain target there is PreComposeAppController. You can call the controller wherever you want in your existing iOS app navigation or set it up as window.rootViewController in your AppDelegate or SceneDelegate.
-
+For iosMain target there is PreComposeAppController. You can call the controller wherever you want in your existing iOS app navigation or set it up as window.rootViewController in your AppDelegate or SceneDelegate. 
 ```kotlin
-val appController = PreComposeAppController() {
-  // call your app @Composable entry point here
+fun createBlackBoxApp() = PreComposeAppController {
+    // call your app @Composable entry point here
 }
-
-window = UIWindow(frame = UIScreen.mainScreen.bounds)
-window?.windowScene = windowScene
-window?.rootViewController = appController
-window?.makeKeyAndVisible()  
 ```
 
 [Full example of Scene Delegate app setup that is completely written in Kotlin.](https://github.com/trueangle/Blackbox/blob/master/sample/movie/sharedApp/src/iosMain/kotlin/io/github/trueangle/blackbox/sample/movie/shared/MovieAppSceneDelegate.kt)

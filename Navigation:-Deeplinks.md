@@ -66,7 +66,7 @@ class MainActivity : PreComposeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        //...
 
         // You can add additional checks to filter out the deeplink data
         val action: String? = intent?.action
@@ -89,7 +89,7 @@ adb shell am start -a android.intent.action.VIEW -c android.intent.category.BROW
 
 Define corresponding scheme in Target’s Info, e.g movie://
 
-![Screenshot 2023-10-09 at 12.57.32.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/25418a04-1115-4524-8eee-7bcc6720468c/b3d9c0ab-bf39-4912-874f-6afc70428502/Screenshot_2023-10-09_at_12.57.32.png)
+![Screenshot 2023-10-09 at 12.57.32.png](https://github.com/trueangle/Blackbox/blob/master/wiki/img/deeplink_ios_setup.png)
 
 In your AppSceneDelegate retrieve urlContext and pass the deeplink in app controller like so:
 
@@ -100,9 +100,8 @@ In your AppSceneDelegate retrieve urlContext and pass the deeplink in app contro
         willConnectToSession: UISceneSession,
         options: UISceneConnectionOptions
     ) {
-				//...
-
-				val urlContexts = options.URLContexts as? Set<UIOpenURLContext>
+	//...
+	val urlContexts = options.URLContexts as? Set<UIOpenURLContext>
         val deeplink = urlContexts?.firstOrNull()?.URL?.absoluteString
 
         val appController = createMovieAppController(
@@ -110,7 +109,7 @@ In your AppSceneDelegate retrieve urlContext and pass the deeplink in app contro
             config = AppConfig(deeplink = deeplink)
         )
 
-				//..
+	//..
 }
 
 // Will be called when app is in runtime

@@ -45,7 +45,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
-PreComposeAppController provides API methods for saving app state using NsUserActivity. To learn more about it, please refer [Navigation: State save](https://github.com/trueangle/Blackbox/wiki/Navigation%3A-Save-state) wiki page. 
+PreComposeAppController provides API methods for saving app state using NsUserActivity and SceneDelegate. To learn more about it, please refer [Navigation: State save](https://github.com/trueangle/Blackbox/wiki/Navigation%3A-Save-state) wiki page. 
 [Full example of Scene Delegate app setup that is completely written in Kotlin.](https://github.com/trueangle/Blackbox/blob/master/sample/movie/sharedApp/src/iosMain/kotlin/io/github/trueangle/blackbox/sample/movie/shared/MovieAppSceneDelegate.kt)
 
 

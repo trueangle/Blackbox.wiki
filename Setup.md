@@ -23,15 +23,22 @@ class MainActivity : PreComposeActivity() {
 ```
 ## iOS
 
-For iOS target there is PreComposeAppController. You can call the controller wherever you want in your app navigation or set it up as window.rootViewController in your AppDelegate or SceneDelegate. [Example of Scene Delegate app setup fully written in Kotlin.](https://github.com/trueangle/Blackbox/blob/master/sample/movie/sharedApp/src/iosMain/kotlin/io/github/trueangle/blackbox/sample/movie/shared/MovieAppSceneDelegate.kt)
+For iOS target there is PreComposeAppController. You can call the controller wherever you want in your existing iOS app navigation or set it up as window.rootViewController in your AppDelegate or SceneDelegate.
 
 ```kotlin
- PreComposeAppController() {
-    // call your app @Composable entry point here
- }
+val appController = PreComposeAppController() {
+  // call your app @Composable entry point here
+}
+
+window = UIWindow(frame = UIScreen.mainScreen.bounds)
+window?.windowScene = windowScene
+window?.rootViewController = appController
+window?.makeKeyAndVisible()  
 ```
 
-PreComposeAppController provides API methods for saving app state using NsUserActivity. To learn more about it, please [refer to the corresponding wiki page.](https://github.com/trueangle/Blackbox/wiki/Navigation%3A-Save-state)
+[Full example of Scene Delegate app setup that is completely written in Kotlin.](https://github.com/trueangle/Blackbox/blob/master/sample/movie/sharedApp/src/iosMain/kotlin/io/github/trueangle/blackbox/sample/movie/shared/MovieAppSceneDelegate.kt)
+
+PreComposeAppController provides API methods for saving app state using NsUserActivity. To learn more about it, please [refer Navigation: State save wiki page.](https://github.com/trueangle/Blackbox/wiki/Navigation%3A-Save-state)
 
 
 

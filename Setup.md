@@ -5,7 +5,7 @@ Add the dependency in your common module's commonMain sourceSet
 ```implementation("io.github.trueangle:blackbox:LATEST_VERSION")```
 
 ## Android
-Blackbox framework is built on top of [PreCompose library fork](https://github.com/trueangle/PreCompose). So, it uses the original entry points supplied by PreCompose package.
+Blackbox framework is built on top of [PreCompose navigation library fork](https://github.com/trueangle/PreCompose). So, it uses the original entry points supplied by PreCompose package.
 
 For androidMain target simply extend your app's activity with PreComposeActivity from the framework's package.
 

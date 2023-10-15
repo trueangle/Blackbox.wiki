@@ -10,6 +10,16 @@ When we look at these components from a higher-level perspective, grouping them 
 
 1. Unlike the View black-box, which is represented by a @Composable function, a Feature black-box offers more than just visual representation. And its API is much broader than just returning a Single @Composable view.
 2. A Feature can consist of a single screen or multiple screens, and it can also include multiple flows, or it might solely represent the core functionality of the app. 
+Generally, Feature API boils down to three possible factory methods: 
+
+```
+FeatureApi(config, dependencies, io) {
+   fun view(config, dependencies, io)
+   fun flow(config, dependencies, io)
+   fun coreDependency(config, dependencies, io): SomeFeatureCoreDependency
+} 
+```
+
 <br/>
 The approach of modularising the App Features is encouraged by Blackbox framework as it is essential for better manageability, parallel development, code reusability, testing isolation, build optimization, and clear ownership. 
 

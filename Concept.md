@@ -15,7 +15,7 @@ Any UI element can be represented as a black-box: views, screens, or a collectio
 
 `💡 Blackbox : F(config, dependencies, io) → Composable`
 
-Such functions grouped by a specific domain forms a **Feature**, which also follows the Blackbox principles. Every feature is a black-box that can be described as the aforementioned [@Composable](https://developer.android.com/jetpack/compose/mental-model) function. But in more complex scenarios, it may be represented as a factory class or a set of factory methods, producing different [@Composable](https://developer.android.com/jetpack/compose/mental-model) based on the Feature API.
+Such functions grouped by a specific domain forms a **Feature**, which also follows the Blackbox principles. Feature is an abstract black-box that can be represented as a factory class or a set of factory methods, producing different [@Composable](https://developer.android.com/jetpack/compose/mental-model) based on the Feature API. It can have feature config, dependencies, and io.
 
 [[https://github.com/trueangle/Blackbox/blob/master/wiki/img/black_box_mid_level_tree.png|alt=Blackbox Kotlin multiplatform framework documentation mid level tree]]
 

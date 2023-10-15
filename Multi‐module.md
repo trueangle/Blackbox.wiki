@@ -14,9 +14,9 @@ Generally, Feature API boils down to three possible factory methods:
 
 ```
 FeatureApi(config, dependencies, io) {
-   fun view(config, dependencies, io)
-   fun flow(config, dependencies, io)
-   fun coreDependency(config, dependencies, io): SomeFeatureCoreDependency
+   fun view(config, dependencies, io) -> @Composable
+   fun flow(config, dependencies, io) -> @Composable
+   fun coreDependency(config, dependencies, io) -> SomeFeatureCoreDependency
 } 
 ```
 

@@ -1,6 +1,6 @@
 ## View
 
-One of the main objective of the Blackbox framework is to maximise reusability of UI elements and minimise amount of boilerplate code. To do this, the framework makes good use of Jetpack Compose that simplifies the process of creating adaptable UI elements that can adjust to various device form factors providing clear and declarative code. 
+One of the main objective of the Blackbox framework is to maximise reusability of UI elements and minimise amount of boilerplate code. To do this, the framework makes good use of Compose multiplatform that simplifies the process of creating adaptable UI elements that can adjust to various device form factors providing clear and declarative code. 
 
 Based on this, the Blackbox framework eliminates the need for terms like screens, screen sections, windows, and the like. Instead, everything is categorised as simply a **View**, and there are only two types of it:
 

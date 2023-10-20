@@ -1,4 +1,4 @@
-Deeplinks are just plain black-box config parameters. To make the app handle them, let’s define top level-config for the App entry point and pass it to app’s root coordinator.
+Deeplinks are just plain black-box config parameters. To make the app handle them, define top level-config for the App entry point and pass it to app’s root coordinator.
 
 ```kotlin
 @Immutable
@@ -29,7 +29,7 @@ class AppCoordinator(
 }
 ```
 
-Let’s create unique Route description for the deeplink that refers to sample Movie app Ticketing flow. Since all the scene routes are defined as URI, they can be used as deeplinks with no additional costs.
+Create an unique Route description for the deeplink that refers to sample Movie app Ticketing flow. Since all the scene routes are defined as URI, they can be used as deeplinks with no additional costs.
 
 ```kotlin
  sealed interface Ticketing : AppRoutes {

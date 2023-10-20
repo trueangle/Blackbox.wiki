@@ -29,7 +29,7 @@ class AppCoordinator(
 }
 ```
 
-Let’s define a deeplink that will refer to sample Movie app Ticketing flow. Since all the scene routes are defined as URI, they can be used as deeplinks with no additional costs.
+Let’s create unique Route description for the deeplink that refers to sample Movie app Ticketing flow. Since all the scene routes are defined as URI, they can be used as deeplinks with no additional costs.
 
 ```kotlin
  sealed interface Ticketing : AppRoutes {

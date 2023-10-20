@@ -1,4 +1,4 @@
-The deeplink implementation is pretty straightforward. Deeplinks are just plain black-box config parameters. To make the app handle them, let’s define top level-config for the App entry point and pass it to app’s root coordinator.
+Deeplinks are just plain black-box config parameters. To make the app handle them, let’s define top level-config for the App entry point and pass it to app’s root coordinator.
 
 ```kotlin
 @Immutable
@@ -9,7 +9,6 @@ data class AppConfig(val deeplink: String? = null)
 @Composable
 fun App(appDependencies: AppDependencies, config: AppConfig) {
     val appScope = rememberScope { AppScope(appDependencies, config) }
-
     //...
 }
 ```
@@ -25,17 +24,48 @@ class AppCoordinator(
         if (config.deeplink != null) {
             navigator.navigateTo(config.deeplink)
         }
-
         //..
     }
 }
 ```
 
-Let’s define a deeplink that will refer to MovieApp ticket buy flow. Since all the scene routes are defined as URI, they can be used as deeplinks with no additional costs.
+Let’s define a deeplink that will refer to sample Movie app Ticketing flow. Since all the scene routes are defined as URI, they can be used as deeplinks with no additional costs.
 
 ```kotlin
-const val RoutePattern: String = "movie://app/ticketing/{movieName}"
+ sealed interface Ticketing : AppRoutes {
+        data object Flow : Ticketing {
+            const val RoutePattern: String = "movie://app/ticketing/{movieName}"
+
+            fun routeWithParam(movieName: String) = "movie://app/ticketing/${movieName}"
+        }
+    }
 ```
+
+Then assign the Route to the corresponding scene:
+```kotlin
+@Composable
+fun App(appDependencies: AppDependencies, config: AppConfig) {
+    //...
+    NavigationFlow(/* .. */ ) {
+            //..
+
+            dialog(route = AppRoutes.Ticketing.Flow.RoutePattern) { entry ->
+                // Scene @Composable content goes here
+                appScope.ticketingFactory.CreateTicketingFlow(
+                    modifier = Modifier.fillMaxSize(),
+                    io = appScope.ticketingFlowIO,
+                    config = TicketingConfig(
+                        // retrieve {movieName} parameter from a deeplink
+                        movieName = requireNotNull(entry.path<String>("movieName"))
+                    )
+                )
+            }
+
+            //..
+        }
+}
+```
+
 
 That’s it, now the common code is ready to perform a scene by a deeplink. 
 

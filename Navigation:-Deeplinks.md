@@ -1,11 +1,12 @@
-Deeplinks are just plain black-box config parameters. To make the app handle them, define top level-config for the App entry point and pass it to app’s root coordinator.
+Deeplinks are just plain black-box config parameters. To make the app handle them, define top level-config for the App entry point.
 
 ```kotlin
 @Immutable
 data class AppConfig(val deeplink: String? = null)
+```
 
-//...
-
+And pass the config to the AppCoordinator via AppScope.
+```kotlin
 @Composable
 fun App(appDependencies: AppDependencies, config: AppConfig) {
     val appScope = rememberScope { AppScope(appDependencies, config) }
@@ -18,6 +19,7 @@ In the coordinator’s init method call navigator with corresponding deeplink pa
 ```kotlin
 class AppCoordinator(
     //..
+    private val config: AppConfig
 ) : Coordinator() {
 
     init {
@@ -28,8 +30,7 @@ class AppCoordinator(
     }
 }
 ```
-
-Create an unique Route description for the deeplink that refers to sample Movie app Ticketing flow. Since all the scene routes are defined as URI, they can be used as deeplinks with no additional costs.
+Now the navigation logic is ready to open any deeplink coming as a String parameter. The last step is to create an unique Route in the form of deeplink that will refer to a particular navigation destination. 
 
 ```kotlin
  sealed interface Ticketing : AppRoutes {

@@ -1,4 +1,4 @@
-As mentioned is Concept, any application element can be treated as a black-box component. These components can range from small buttons to full-screen views or even a combination of views structured for navigation.
+As mentioned in Concept, any application element can be treated as a black-box component. These components can range from small buttons to full-screen views or even a combination of views structured for navigation.
 
 When we look at these components from a higher-level perspective, grouping them by specific [domains](https://en.wikipedia.org/wiki/Domain-driven_design), we create what we call a **Feature**. A Feature serves as another level of abstraction within the framework.
 

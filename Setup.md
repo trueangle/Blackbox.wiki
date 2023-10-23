@@ -1,6 +1,9 @@
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.github.trueangle/blackbox/badge.svg)](https://maven-badges.herokuapp.com/maven-central/io.github.trueangle/blackbox/badge.svg)
 
-Add the dependency in your common module's commonMain sourceSet
+
+To deal with Compose Multiplatform, you might probably need to setup project configuration first. Please refer to [Compose Multiplatform project template](https://github.com/JetBrains/compose-multiplatform-template) for further details. 
+
+When the project is set. Add the dependency in your common module's commonMain sourceSet
 
 ```implementation("io.github.trueangle:blackbox:LATEST_VERSION")```
 

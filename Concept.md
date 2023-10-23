@@ -27,13 +27,3 @@ To address this, each function has its own **Scope** tied to its lifecycle. The 
 When the black-box is no longer active (in more technical, [@Composable](https://developer.android.com/jetpack/compose/mental-model) leaves the composition), **Scope** gets automatically cleared along with all the objects defined in it, resulting in proper memory management.
 
 [[https://github.com/trueangle/Blackbox/blob/master/wiki/img/black_box_low_level_tree.png|alt=Blackbox Kotlin multiplatform framework documentation low level tree]]
-
-## Component glossary.
-
-1. **View.** An abstract user interface component, that may represent a screen or a part of it.
-2. **Scope.** Lifecycle aware container that is used for creating, keeping and disposing black-box function DI graph. 
-3. **Config.** A set of parameters or arguments that are used to configure the black-box during initialisation.
-4. **Dependencies.** A set of external dependencies that are used by black-box function to operate. 
-5. **IO.** Reactive Input/Output used for exchanging events between black-boxes.
-6. **NavigationFlow**: A component used to describe declarative navigation between black boxes.
-7. **Coordinator.** A component that encapsulates navigation logic by taking navigation details out of black-box functions, making them context-independent.

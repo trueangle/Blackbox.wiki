@@ -17,9 +17,9 @@ Every View or NavigationFlow can be seen as **black-box** represented by @Compos
 
 None of these parameters is required, but in general, most of the black-box arguments can be categorised as such:
 
-1. Config — a set of parameters or arguments that are used to configure the black-box during initialisation. For instance, navigation arguments and primitives.
-2. Dependencies - a set of external dependencies that are used by black-box business logic to operate. 
-3. IO — Reactive Input/Output used for exchanging events between black-boxes during runtime.
+1. **Config** — a set of parameters or arguments that are used to configure the black-box during initialisation. For instance, navigation arguments and primitives.
+2. **Dependencies** - a set of external dependencies that are used by black-box business logic to operate. 
+3. **IO** — Reactive Input/Output used for exchanging events between black-boxes during runtime.
 
 To maximise reusability and customisation it is encouraged to define a @Modifier as an additional function parameter.
 

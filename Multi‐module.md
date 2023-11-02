@@ -33,7 +33,7 @@ To achieve this, it is important to emphasize the principles of low coupling and
 As an example, let’s have a look on Ticketing Feature cohered into independent module within sample MovieApp. The Feature has multiple entry points created based on a specific user-scenario: 
 
 1. Ticketing flow launched every time user presses Get Ticket button.
-2. Orders is a tab on main bottom navigation.
+2. Orders is a tab on main bottom navigation, that displays a list of purchased tickets via Ticketing Flow.
 
 ```kotlin
 @Immutable

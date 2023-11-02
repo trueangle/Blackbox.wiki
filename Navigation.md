@@ -11,7 +11,7 @@ Features:
 5. Navigation logic decoupled from the UI.
 6. Navigation transition animations. 
 7. Preserves navigation state across app launches in Android and iOS . 
-8. Unlimited number of navigation nesting level.
+8. Unlimited number of navigation nesting levels.
 
 <br/>
 
